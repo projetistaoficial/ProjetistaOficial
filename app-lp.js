@@ -400,22 +400,11 @@ if (formLead) {
 
         try {
             const leadsRef = collection(db, "leads");
-            const q = query(leadsRef, orderBy('code', 'desc'), limit(1));
-            const snap = await getDocs(q);
-
-            let proximoCodigo = 1;
-            if (!snap.empty) {
-                const ultimoLead = snap.docs[0].data();
-                if (ultimoLead.code) {
-                    proximoCodigo = ultimoLead.code + 1;
-                }
-            }
 
             const inputPlano = document.getElementById('input-plano-escolhido');
             const planoEscolhido = inputPlano ? inputPlano.value : "Nenhum plano selecionado";
 
             const data = {
-                code: proximoCodigo,
                 nome: document.getElementById('lead-nome').value.trim(),
                 nomeLoja: document.getElementById('lead-loja').value.trim(),
                 email: document.getElementById('lead-email').value.trim(),
@@ -497,22 +486,11 @@ window.enviarLeadZap = async (e) => {
 
     try {
         const leadsRef = collection(db, 'leads');
-        const q = query(leadsRef, orderBy('code', 'desc'), limit(1));
-        const snap = await getDocs(q);
-
-        let proximoCodigo = 1;
-        if (!snap.empty) {
-            const ultimoLead = snap.docs[0].data();
-            if (ultimoLead.code) {
-                proximoCodigo = ultimoLead.code + 1;
-            }
-        }
 
         const inputPlano = document.getElementById('input-plano-escolhido');
         const planoEscolhido = inputPlano ? inputPlano.value : "Nenhum plano selecionado";
 
         await addDoc(leadsRef, {
-            code: proximoCodigo,
             nome: nome,
             nomeLoja: loja,
             email: email,
