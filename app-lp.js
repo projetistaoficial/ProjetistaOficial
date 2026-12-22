@@ -403,7 +403,7 @@ document.addEventListener('click', (e) => {
 });
 
 // Prova do aceite, gravada junto com o lead. Ao publicar uma nova Política de Privacidade, trocar também a versão aqui.
-const VERSAO_POLITICA = '2024';
+const VERSAO_POLITICA = '2.0';
 const registroDeAceite = (idDaCaixa) => ({
     aceitePrivacidade: document.getElementById(idDaCaixa).checked,
     aceitePrivacidadeEm: serverTimestamp(),
