@@ -1,6 +1,6 @@
 // Importações do Firebase (Adicionado onSnapshot para leitura em tempo real)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, getDoc, query, orderBy, limit, doc, setDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, getDoc, query, orderBy, limit, doc, setDoc, increment, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
 
 // COLOQUE SUAS CHAVES DO FIREBASE AQUI
 const firebaseConfig = {
@@ -402,6 +402,14 @@ document.addEventListener('click', (e) => {
     }
 });
 
+// Prova do aceite, gravada junto com o lead. Ao publicar uma nova Política de Privacidade, trocar também a versão aqui.
+const VERSAO_POLITICA = '2024';
+const registroDeAceite = (idDaCaixa) => ({
+    aceitePrivacidade: document.getElementById(idDaCaixa).checked,
+    aceitePrivacidadeEm: serverTimestamp(),
+    aceitePrivacidadeVersao: VERSAO_POLITICA
+});
+
 const formLead = document.getElementById('lead-form');
 if (formLead) {
     formLead.addEventListener('submit', async (e) => {
@@ -428,7 +436,8 @@ if (formLead) {
                 segmento: document.getElementById('lead-segmento').value,
                 planoInteresse: planoEscolhido,
                 dataCadastro: new Date().toISOString(),
-                status: 'Novo'
+                status: 'Novo',
+                ...registroDeAceite('termos-privacidade')
             };
 
             await addDoc(leadsRef, data);
@@ -515,7 +524,8 @@ window.enviarLeadZap = async (e) => {
             planoInteresse: planoEscolhido,
             dataCadastro: new Date().toISOString(),
             status: 'Novo',
-            origem: 'Widget Flutuante Premium'
+            origem: 'Widget Flutuante Premium',
+            ...registroDeAceite('zap-privacidade')
         });
 
         const formContainer = document.getElementById('zap-form-container');
