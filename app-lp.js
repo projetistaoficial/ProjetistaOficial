@@ -15,14 +15,29 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+// De onde a pessoa veio (primeira página da visita). Só com cookies de marketing aceitos (cookies.js); fica nesta aba e é
+// gravado apenas se ela criar conta (conta/conta.js).
+window.ConsentimentoCookies?.aoPermitir('marketing', () => { try {
+    if (!sessionStorage.getItem('projetista_origem')) {
+        const utm = new URLSearchParams(location.search);
+        sessionStorage.setItem('projetista_origem', JSON.stringify({
+            fonte: utm.get('utm_source') || '', midia: utm.get('utm_medium') || '', campanha: utm.get('utm_campaign') || '', pagina: location.pathname
+        }));
+    }
+} catch (e) { /* navegador sem armazenamento: a origem fica em branco */ } });
+
 let cicloAtual = 'mensal'; 
 let planosCarregados = [];
 
 // =================================================================
 // 📊 LÓGICA DO CONTADOR DE VISITAS ÚNICAS
 // =================================================================
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", () => {
     carregarPlanosDoBanco();
+    window.ConsentimentoCookies?.aoPermitir('estatisticas', contarVisita);   // só com cookies de estatística aceitos
+});
+
+async function contarVisita() {
 
     const tempoAtual = new Date().getTime();
     const ultimaVisita = localStorage.getItem('ultima_visita_projetista');
@@ -37,7 +52,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             console.error("Erro ao registrar visita:", error);
         }
     }
-});
+}
 
 // =================================================================
 // 👑 INTEGRAÇÃO DE PLANOS DINÂMICOS (SAAS)

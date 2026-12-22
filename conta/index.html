@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha conta | Projetista</title>
+    <meta name="description" content="Crie sua conta na Projetista, conheça as demonstrações e peça a ativação da sua loja.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="../imgs/logoProjetista.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+    <link rel="stylesheet" href="conta.css">
+    <script src="../cookies.js"></script>
+    <script type="module" src="conta.js"></script>
+</head>
+<body>
+    <header class="topo">
+        <a href="../" aria-label="Projetista, voltar ao site"><img src="../imgs/logoProjetista.png" alt="Projetista" width="1366" height="768"></a>
+        <a href="../" class="link">Voltar ao site</a>
+    </header>
+
+    <p id="teste-desligado" class="teste" role="alert" hidden></p>
+    <main>
+        <p id="carregando" role="status">Carregando sua conta…</p>
+        <noscript><p>Ative o JavaScript para criar sua conta ou entrar.</p></noscript>
+
+        <!-- Visitante: entrar ou criar conta -->
+        <div id="tela-acesso" class="acesso" hidden>
+            <section class="apresentacao" aria-label="Sobre a Projetista">
+                <h1>Venda online e controle seu negócio em um só sistema.</h1>
+                <ul>
+                    <li>Catálogo ou cardápio digital com pedidos organizados</li>
+                    <li>Caixa, estoque e relatórios no mesmo painel</li>
+                    <li>Entregadores, frete e cadastro de clientes</li>
+                </ul>
+            </section>
+
+            <section class="cartao">
+                <div class="abas" id="abas">
+                    <button type="button" id="aba-criar" data-tela="criar">Criar conta</button>
+                    <button type="button" id="aba-entrar" data-tela="entrar">Entrar</button>
+                </div>
+
+                <div id="bloco-google">
+                    <button type="button" class="google" id="google">
+                        <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10.1 10.1 0 0 1-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5a13.4 13.4 0 0 1-20-7H4.1v5.7A22 22 0 0 0 24 46z"/><path fill="#FBBC05" d="M11.4 28.1a13.2 13.2 0 0 1 0-8.4V14H4.1a22 22 0 0 0 0 19.8l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3A22 22 0 0 0 4.1 14l7.3 5.7A13.1 13.1 0 0 1 24 10.8z"/></svg>
+                        Continuar com Google
+                    </button>
+                    <p class="erro" id="erro-google" role="alert"></p>
+                    <p class="ou"><span>ou use seu e-mail</span></p>
+                </div>
+
+                <form id="form-criar" novalidate>
+                    <p class="progresso" id="progresso" aria-live="polite"></p>
+                    <h2 id="titulo-criar" tabindex="-1"></h2>
+
+                    <fieldset data-passo="1">
+                        <legend class="oculto">Seus dados</legend>
+                        <p class="dica" id="dica-completar" hidden></p>
+                        <label>Seu nome <input name="nome" autocomplete="name" required minlength="2" maxlength="120"></label>
+                        <label>WhatsApp com DDD <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" placeholder="(11) 90000-0000"></label>
+                        <div id="campos-credencial">
+                            <label>E-mail <input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+                            <label>Crie uma senha <input name="senha" type="password" autocomplete="new-password" required minlength="8" maxlength="100" aria-describedby="dica-senha"></label>
+                            <p class="dica" id="dica-senha">Use pelo menos 8 caracteres.</p>
+                        </div>
+                        <div class="armadilha" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></div>
+                    </fieldset>
+
+                    <fieldset data-passo="2" hidden>
+                        <legend class="oculto">Seu negócio</legend>
+                        <div class="opcoes" role="radiogroup" aria-label="O que você quer vender?">
+                            <label class="opcao"><input type="radio" name="modulo" value="ecommerce" required><span><strong>E-commerce</strong> Roupas, utensílios, eletrônicos e outros produtos</span></label>
+                            <label class="opcao"><input type="radio" name="modulo" value="delivery"><span><strong>Delivery</strong> Restaurante, lanchonete, pizzaria ou confeitaria</span></label>
+                            <label class="opcao"><input type="radio" name="modulo" value="ambos"><span><strong>Os dois</strong> Tenho mais de um tipo de negócio</span></label>
+                        </div>
+                        <label>Nome da loja (opcional) <input name="nomeLoja" autocomplete="organization" maxlength="120"></label>
+                        <!-- Ramo e faturamento: mesmas opções do formulário da página inicial -->
+                        <label>Ramo
+                            <select name="segmento">
+                                <option value="">Não informar</option>
+                                <option value="Roupas">Roupas</option>
+                                <option value="Uso e consumo">Uso e consumo</option>
+                                <option value="Cosmeticos">Cosméticos</option>
+                                <option value="Confeitaria">Confeitaria</option>
+                                <option value="Brinquedos">Brinquedos</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </label>
+                        <label>Faturamento mensal
+                            <select name="faturamento">
+                                <option value="Não sei">Não sei ainda</option>
+                                <option value="Não tem faturamento">Não tem faturamento</option>
+                                <option value="Menos de 1000">Menos de R$ 1.000</option>
+                                <option value="1001 a 3000">De R$ 1.001 a R$ 3.000</option>
+                                <option value="3001 a 7000">De R$ 3.001 a R$ 7.000</option>
+                                <option value="7001 a 12000">De R$ 7.001 a R$ 12.000</option>
+                                <option value="12001 a 20000">De R$ 12.001 a R$ 20.000</option>
+                                <option value="Acima de 20000">Acima de R$ 20.000</option>
+                            </select>
+                        </label>
+                    </fieldset>
+
+                    <fieldset data-passo="3" hidden>
+                        <legend class="oculto">Plano e aceites</legend>
+                        <label>Plano de interesse (opcional) <select name="planoInteresse"><option value="Nenhum plano selecionado">Ainda não sei</option></select></label>
+                        <label class="marcar"><input type="checkbox" name="aceitePrivacidade" required><span>Li e aceito a <a href="../imgs/Politica_de_Privacidade_Projetista_Oficial.pdf" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="../imgs/Termos_de_Uso_Projetista_Oficial.pdf" target="_blank" rel="noopener">Termos de Uso</a>.</span></label>
+                        <label class="marcar"><input type="checkbox" name="aceiteMarketing"><span>Quero receber novidades e ofertas por e-mail e WhatsApp (opcional).</span></label>
+                    </fieldset>
+
+                    <p class="erro" data-erro role="alert"></p>
+                    <div class="acoes">
+                        <button type="button" class="secundario" id="voltar" hidden>Voltar</button>
+                        <button type="submit" class="principal" id="avancar">Continuar</button>
+                    </div>
+                    <button type="button" class="link" id="sair-incompleto" hidden>Sair desta conta</button>
+                </form>
+
+                <form id="form-entrar" novalidate hidden>
+                    <h2>Entrar na sua conta</h2>
+                    <label>E-mail <input name="email" type="email" autocomplete="email" required></label>
+                    <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label>
+                    <p class="erro" data-erro role="alert"></p>
+                    <p class="aviso" data-aviso role="status"></p>
+                    <button type="submit" class="principal">Entrar</button>
+                    <button type="button" class="link" id="esqueci">Esqueci minha senha</button>
+                </form>
+
+                <details id="ja-tenho-loja">
+                    <summary>Já tem loja na Projetista?</summary>
+                    <form id="form-loja" novalidate>
+                        <label>Endereço da loja
+                            <span class="endereco"><span>app.projetistaoficial.com/</span><input name="loja" autocapitalize="none" autocomplete="off" spellcheck="false" required maxlength="64" placeholder="minhaloja"></span>
+                        </label>
+                        <p class="erro" data-erro role="alert"></p>
+                        <button type="submit" class="secundario">Abrir o painel da loja</button>
+                    </form>
+                </details>
+            </section>
+        </div>
+
+        <!-- Conectado -->
+        <div id="tela-conta" class="conta" hidden>
+            <div class="saudacao">
+                <h1 id="ola" tabindex="-1"></h1>
+                <button type="button" class="secundario" id="sair">Sair</button>
+            </div>
+            <div class="faixa" id="faixa-email" hidden>
+                <p>Confirme seu e-mail pelo link que enviamos para <strong id="email-conta"></strong>.</p>
+                <button type="button" class="link" id="reenviar">Enviar de novo</button>
+            </div>
+            <p class="erro" id="erro-conta" role="alert"></p>
+            <p class="aviso" id="aviso-conta" role="status"></p>
+
+            <section class="cartao destaque" aria-labelledby="t-contratar">
+                <h2 id="t-contratar">Ativar minha loja</h2>
+                <p id="situacao-pedido"></p>
+                <form id="form-contratar">
+                    <label>Plano <select name="plano"></select></label>
+                    <button type="submit" class="principal" id="contratar">Quero contratar</button>
+                </form>
+            </section>
+
+            <section class="cartao" aria-labelledby="t-demo">
+                <h2 id="t-demo">Veja uma loja funcionando</h2>
+                <ul class="demos" id="demos"></ul>
+            </section>
+
+            <section class="cartao" aria-labelledby="t-breve">
+                <h2 id="t-breve">Em breve</h2>
+                <p>Estas ferramentas estão em desenvolvimento. Marque as que você quer usar e avisaremos quando chegarem.</p>
+                <form id="form-espera">
+                    <label class="marcar"><input type="checkbox" name="espera" value="pdv"><span><strong>PDV</strong> para vender no balcão</span></label>
+                    <label class="marcar"><input type="checkbox" name="espera" value="mesas"><span><strong>Mesas e comandas</strong> para acompanhar o consumo</span></label>
+                    <label class="marcar"><input type="checkbox" name="espera" value="kds"><span><strong>KDS</strong> para organizar a cozinha</span></label>
+                </form>
+            </section>
+
+            <section class="cartao" aria-labelledby="t-pref">
+                <h2 id="t-pref">Comunicação</h2>
+                <label class="marcar"><input type="checkbox" id="marketing"><span>Receber novidades e ofertas por e-mail e WhatsApp</span></label>
+                <p class="dica">Para corrigir ou excluir seus dados, escreva para <a href="mailto:contato@projetistaoficial.com">contato@projetistaoficial.com</a>.</p>
+            </section>
+        </div>
+    </main>
+    <footer class="rodape"><button type="button" class="link" data-ck="abrir">Preferências de cookies</button> <a href="../cookies/">Política de Cookies</a></footer>
+</body>
+</html>

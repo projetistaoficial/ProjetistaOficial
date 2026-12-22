@@ -186,7 +186,7 @@
             </div>
 
             <div
-                class="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-8 font-['Nunito'] font-extrabold text-sm lg:text-base xl:text-[1.15rem] tracking-wide whitespace-nowrap">
+                class="hidden lg:flex items-center gap-4 lg:gap-5 xl:gap-8 font-['Nunito'] font-extrabold text-sm lg:text-base xl:text-[1.15rem] tracking-wide whitespace-nowrap">
 
                 <a href="#" class="text-[#fff500] hover:opacity-70 transition transform hover:-translate-y-0.5">
                     Início
@@ -212,10 +212,19 @@
                     Instagram
                 </a>
 
+                <a href="conta/#entrar" class="text-white hover:opacity-70 transition">
+                    Entrar
+                </a>
+
+                <a href="conta/#criar"
+                    class="bg-[#db0e63] hover:bg-[#b90b53] text-white px-4 py-2 rounded-xl transition">
+                    Criar conta
+                </a>
+
             </div>
 
             <button id="mobile-menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
-                class="md:hidden transition focus:outline-none p-2 active:scale-95 hover:opacity-70 z-50 relative">
+                aria-label="Abrir menu" class="lg:hidden transition focus:outline-none p-2 active:scale-95 hover:opacity-70 z-50 relative">
                 <i
                     class="fas fa-bars text-[1.7rem] bg-clip-text text-transparent bg-gradient-to-r from-brand-pink to-brand-blue"></i>
             </button>
@@ -224,7 +233,7 @@
 
         <!-- 📱 MENU DROPDOWN MOBILE (Design Dark Premium com cantos arredondados) -->
         <div id="mobile-menu"
-            class="hidden absolute top-[100%] left-0 w-full bg-[#0B0E14] border-t border-gray-800 shadow-2xl flex-col font-['Nunito'] font-extrabold text-[1.1rem] md:hidden transition-all pb-6 rounded-b-3xl z-40">
+            class="hidden absolute top-[100%] left-0 w-full bg-[#0B0E14] border-t border-gray-800 shadow-2xl flex-col font-['Nunito'] font-extrabold text-[1.1rem] lg:hidden transition-all pb-6 rounded-b-3xl z-40">
 
             <a href="#" onclick="document.getElementById('mobile-menu').classList.add('hidden')"
                 class="px-6 py-4 border-b border-gray-800/50 text-gray-300 hover:text-white hover:bg-gray-900/50 transition block">
@@ -245,6 +254,13 @@
                 class="px-6 py-4 border-b border-gray-800/50 text-gray-300 hover:text-white hover:bg-gray-900/50 transition block">
                 Sobre Nós
             </a>
+
+            <div class="grid grid-cols-2 gap-3 mx-6 mt-4">
+                <a href="conta/#entrar"
+                    class="py-4 rounded-xl border border-gray-600 text-white text-center hover:bg-gray-800 transition">Entrar</a>
+                <a href="conta/#criar"
+                    class="py-4 rounded-xl bg-[#db0e63] hover:bg-[#b90b53] text-white text-center transition">Criar conta</a>
+            </div>
 
             <a href="https://instagram.com/projetista.oficial"
                 class="px-6 py-4 mt-4 mx-6 bg-gray-900 rounded-xl hover:bg-gray-800 border border-gray-800 transition flex items-center justify-center gap-3 shadow-lg">
@@ -2258,11 +2274,13 @@
                     CNPJ: 61.524.580.0001-00.
                 </p>
                 <!-- Links Extras (Opcional, mas dá muita credibilidade) -->
-                <div class="text-gray-500 text-xs font-medium flex gap-6">
+                <div class="text-gray-500 text-xs font-medium flex flex-wrap justify-center gap-x-6 gap-y-3">
                     <a href="imgs/Termos_de_Uso_Projetista_Oficial.pdf" target="_blank"
                         class="hover:text-white transition-colors">Termos de Uso</a>
                     <a href="imgs/Politica_de_Privacidade_Projetista_Oficial.pdf" target="_blank"
                         class="hover:text-white transition-colors">Política de Privacidade</a>
+                    <a href="cookies/" class="hover:text-white transition-colors">Política de Cookies</a>
+                    <button type="button" data-ck="abrir" class="hover:text-white transition-colors">Preferências de cookies</button>
                 </div>
 
             </div>
@@ -2376,6 +2394,7 @@
 
 
 
+    <script src="cookies.js"></script>
     <script type="module" src="app-lp.js"></script>
 
     <!-- LÓGICA DO EFEITO MÁQUINA DE ESCREVER -->
