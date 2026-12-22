@@ -64,6 +64,20 @@
     </script>
 
 
+    <!-- Menu de quem já entrou: conta/conta.js grava a marca ao entrar e apaga ao sair. Fica no topo para o menu não piscar. -->
+    <style>.conectado .so-visitante, html:not(.conectado) .so-conectado { display: none !important; }</style>
+    <script>
+        (() => {
+            const conferir = () => {
+                let conectado = false;
+                try { conectado = localStorage.getItem('projetista_conectado') === '1'; } catch (e) { /* sem armazenamento: menu de visitante */ }
+                document.documentElement.classList.toggle('conectado', conectado);
+            };
+            conferir();
+            window.addEventListener('pageshow', conferir);   // botão Voltar do navegador
+            window.addEventListener('storage', conferir);    // entrou ou saiu em outra aba
+        })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -212,13 +226,18 @@
                     Instagram
                 </a>
 
-                <a href="conta/#entrar" class="text-white hover:opacity-70 transition">
+                <a href="conta/#entrar" class="so-visitante text-white hover:opacity-70 transition">
                     Entrar
                 </a>
 
                 <a href="conta/#criar"
-                    class="bg-[#db0e63] hover:bg-[#b90b53] text-white px-4 py-2 rounded-xl transition">
+                    class="so-visitante bg-[#db0e63] hover:bg-[#b90b53] text-white px-4 py-2 rounded-xl transition">
                     Criar conta
+                </a>
+
+                <a href="conta/#entrar"
+                    class="so-conectado bg-[#db0e63] hover:bg-[#b90b53] text-white px-4 py-2 rounded-xl transition">
+                    Minha conta
                 </a>
 
             </div>
@@ -255,7 +274,9 @@
                 Sobre Nós
             </a>
 
-            <div class="grid grid-cols-2 gap-3 mx-6 mt-4">
+            <a href="conta/#entrar"
+                class="so-conectado block py-4 mx-6 mt-4 rounded-xl bg-[#db0e63] hover:bg-[#b90b53] text-white text-center transition">Minha conta</a>
+            <div class="so-visitante grid grid-cols-2 gap-3 mx-6 mt-4">
                 <a href="conta/#entrar"
                     class="py-4 rounded-xl border border-gray-600 text-white text-center hover:bg-gray-800 transition">Entrar</a>
                 <a href="conta/#criar"

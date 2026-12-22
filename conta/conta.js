@@ -340,6 +340,10 @@ const planosProntos = carregarPlanos();
 const telaPedida = () => (location.hash === '#entrar' ? 'entrar' : 'criar');
 window.addEventListener('hashchange', () => { if (!auth.currentUser) mostrarAcesso(telaPedida()); });
 onAuthStateChanged(auth, async (usuario) => {
+    // Só troca o menu da página inicial ("Entrar" por "Minha conta"). Não dá acesso a nada: a sessão é a do Firebase.
+    try {
+        if (usuario) localStorage.setItem('projetista_conectado', '1'); else localStorage.removeItem('projetista_conectado');
+    } catch (e) { /* sem armazenamento: o menu continua com "Entrar" */ }
     if (ocupado) return;
     avisoConta('');
     if (!usuario) {
